@@ -59,13 +59,13 @@ export default function RegistrationPage() {
         <p className="registration-description">Add your details to set up your personal workspace.</p>
         <form className="registration-form" onSubmit={handleSubmit}>
           <label htmlFor="name">Name</label>
-          <div className="registration-input-wrap"><UserRound size={17} /><input id="name" name="name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Your full name" required maxLength={80} /></div>
+          <div className="registration-input-wrap"><UserRound size={17} className="icon icon--blue" /><input id="name" name="name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Your full name" required maxLength={80} /></div>
 
           <label htmlFor="empcode">Employee code</label>
           <div className="registration-input-wrap"><span className="empcode-icon">#</span><input id="empcode" name="empcode" autoComplete="username" value={empcode} onChange={(event) => setEmpcode(event.target.value)} placeholder="Enter your employee code" required maxLength={40} /></div>
 
           <label htmlFor="password">Password</label>
-          <div className="registration-input-wrap"><LockKeyhole size={17} /><input id="password" name="password" type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" required minLength={8} /></div>
+          <div className="registration-input-wrap"><LockKeyhole size={17} className="icon icon--purple" /><input id="password" name="password" type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" required minLength={8} /></div>
           {error && <p className="registration-error" role="alert">{error}</p>}
           <button className="registration-submit" type="submit" disabled={saving}>{saving ? 'Creating account…' : 'Create account'} {!saving && <ArrowLeft className="submit-arrow" size={16} />}</button>
         </form>

@@ -1,0 +1,165 @@
+@use '../abstracts' as *;
+
+.sidebar {
+  width: 248px;
+  background: #f0f0eb;
+  border-right: 1px solid #e8e8e1;
+  padding: 26px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  @include down(lg) {
+    width: 220px;
+  }
+
+  // Phones: off-canvas drawer.
+  @include down(md) {
+    position: fixed;
+    z-index: 12;
+    inset: 0 auto 0 0;
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    box-shadow: 12px 0 35px #22222214;
+
+    &.sidebar-open {
+      transform: translateX(0);
+    }
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  margin-bottom: 35px;
+  color: #383933;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-logo {
+  display: block;
+  width: 174px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.nav-label {
+  margin: 35px 12px 12px;
+  color: #999a90;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.main-nav {
+  display: grid;
+  gap: 3px;
+}
+
+.nav-item {
+  width: 100%;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  text-align: left;
+  color: #34383d;
+  font-size: var(--fs-md);
+  font-weight: 400;
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    color: #62676c;
+  }
+
+  // :hover before .active so the active style wins when both apply.
+  &:hover {
+    background: #edf1f6;
+  }
+
+  &.active {
+    background: #d7e5fb;
+    color: #102c52;
+    font-weight: 600;
+
+    svg {
+      color: #102c52;
+    }
+  }
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+// Shares .nav-item; must come after it.
+.clean-cache-button {
+  margin: 0 0 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cache-message {
+  padding: 0 12px 12px;
+  color: #7c8389;
+  font-size: var(--fs-xs);
+}
+
+.profile {
+  border-top: 1px solid #e4e4dd;
+  padding: 15px 5px 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #85867d;
+
+  .avatar {
+    background: #e8edf5;
+    color: var(--brand-navy);
+  }
+}
+
+.avatar {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #e6daca;
+  color: #9c7b56;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.profile-copy {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+
+  strong {
+    font-size: var(--fs-sm);
+    color: #56574f;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: var(--fs-xs);
+    color: #999a90;
+  }
+}

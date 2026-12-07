@@ -7,7 +7,7 @@ import type { ProductionEntry, ProductionEntryDraft } from '../../types'
 
 const emptyEntry: ProductionEntryDraft = {
   cell: '',
-  chemistry: 'LPD',
+  chemistry: 'LFP',
   coilType: '100',
   make: 'EVE',
   testingPersonEmployeeCode: '',
@@ -76,20 +76,19 @@ export default function CellEntryForm({ onSaved, onCancel }: CellEntryFormProps)
   return (
     <>
       <form className="entry-form entry-form-modal" onSubmit={handleSubmit}>
-        <p className="required-note"><RequiredMark /> Required fields</p>
         <div className="entry-form-grid entry-form-layout">
           <div className="entry-field field-full cell-entry-field"><label htmlFor="cell-value">Cell <RequiredMark /></label>
-            <input id="cell-value" value={form.cell} onChange={(event) => setField('cell', event.target.value)} placeholder="Enter cell or scan a code" required />
-            <div className="cell-scan-actions"><button type="button" className="scan-button" title="Scan a QR code or barcode with the camera" onClick={() => { setScanStatus(''); setCameraOpen(true) }}><Camera size={17} /> Scan</button><label className="scan-button" htmlFor="cell-barcode-image" title="Attach a photo of a QR code or barcode"><ImagePlus size={17} /> Attach</label><input id="cell-barcode-image" className="file-input-hidden" type="file" accept="image/*" onChange={(event) => { void scanImage(event.currentTarget.files?.[0]); event.currentTarget.value = '' }} /></div>
+            <div className="cell-input-row"><input id="cell-value" value={form.cell} onChange={(event) => setField('cell', event.target.value)} placeholder="Enter cell or scan a code" required />
+            <div className="cell-scan-actions"><button type="button" className="scan-button" title="Scan a QR code or barcode with the camera" onClick={() => { setScanStatus(''); setCameraOpen(true) }}><Camera size={17} className="icon icon--blue" /><span>Scan</span></button><label className="scan-button" htmlFor="cell-barcode-image" title="Attach a photo of a QR code or barcode"><ImagePlus size={17} className="icon icon--purple" /><span>Attach</span></label><input id="cell-barcode-image" className="file-input-hidden" type="file" accept="image/*" onChange={(event) => { void scanImage(event.currentTarget.files?.[0]); event.currentTarget.value = '' }} /></div></div>
             {scanStatus && <span className={`scan-message ${scanStatus.startsWith('No ') || scanStatus.startsWith('Could not') ? 'scan-error' : ''}`} role="status">{scanStatus}</span>}
           </div>
           <label className="entry-field field-third"><span>Chemistry <RequiredMark /></span>
             <select required value={form.chemistry} onChange={(event) => setField('chemistry', event.target.value as ProductionEntryDraft['chemistry'])}>
-              <option value="LPD">LPD</option>
-              <option value="AMC">AMC</option>
+              <option value="LFP">LFP</option>
+              <option value="NMC">NMC</option>
             </select>
           </label>
-          <label className="entry-field field-third"><span>Coil Type <RequiredMark /></span>
+          <label className="entry-field field-third"><span>Cell Type <RequiredMark /></span>
             <select required value={form.coilType} onChange={(event) => setField('coilType', event.target.value as ProductionEntryDraft['coilType'])}>
               <option value="100">100</option>
               <option value="150">150</option>
@@ -105,7 +104,6 @@ export default function CellEntryForm({ onSaved, onCancel }: CellEntryFormProps)
           </label>
           <label className="entry-field field-half"><span>Testing Person / Employee Code <RequiredMark /></span>
             <input className="input-locked" value={form.testingPersonEmployeeCode} readOnly aria-readonly="true" title="Filled from your login" />
-            <small className="field-hint">Filled automatically from your login</small>
           </label>
           <label className="entry-field field-half"><span>Helper <span className="optional-tag">(optional)</span></span>
             <input value={form.helper} onChange={(event) => setField('helper', event.target.value)} placeholder="Enter helper name" />
@@ -182,5 +180,5 @@ function CameraScanner({ onDetected, onClose }: { onDetected: (value: string) =>
     }
   }, [])
 
-  return <div className="scanner-overlay"><section className="scanner-dialog" role="dialog" aria-modal="true" aria-labelledby="scanner-title"><div className="scanner-header"><div><p className="dashboard-eyebrow">CELL ENTRY</p><h2 id="scanner-title">Scan QR Code or Barcode</h2></div><button type="button" className="icon-button" aria-label="Close scanner" onClick={onClose}><X size={19} /></button></div><div className="scanner-view">{!error && <video ref={videoRef} muted playsInline />}{error && <p>{error}</p>}<span className="scanner-guide" /></div><p className="scanner-help">Point the camera at a code. Cell will fill automatically.</p><button type="button" className="scanner-cancel" onClick={onClose}>Cancel</button></section></div>
+  return <div className="scanner-overlay"><section className="scanner-dialog" role="dialog" aria-modal="true" aria-labelledby="scanner-title"><div className="scanner-header"><div><p className="page-eyebrow">CELL ENTRY</p><h2 id="scanner-title">Scan QR Code or Barcode</h2></div><button type="button" className="icon-button" aria-label="Close scanner" onClick={onClose}><X size={19} /></button></div><div className="scanner-view">{!error && <video ref={videoRef} muted playsInline />}{error && <p>{error}</p>}<span className="scanner-guide" /></div><p className="scanner-help">Point the camera at a code. Cell will fill automatically.</p><button type="button" className="scanner-cancel" onClick={onClose}>Cancel</button></section></div>
 }

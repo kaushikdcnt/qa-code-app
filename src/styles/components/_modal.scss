@@ -1,0 +1,68 @@
+@use '../abstracts' as *;
+
+.modal-overlay {
+  position: fixed;
+  z-index: 25;
+  inset: 0;
+  padding: 24px 16px;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  background: #07162d99;
+  animation: fade-in 0.15s ease;
+
+  // Phones: sheet that slides up from the bottom.
+  @include down(sm) {
+    padding: 0;
+    place-items: end stretch;
+  }
+}
+
+.modal-dialog {
+  width: min(100%, 760px);
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e9ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 70px #06122b40;
+  animation: pop-in 0.18s ease;
+
+  @include down(sm) {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 14px 14px 0 0;
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid $border-soft;
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $text-strong;
+  }
+}
+
+.modal-body {
+  padding: 22px 26px 24px;
+  overflow-y: auto;
+}
+
+@include down(sm) {
+  .modal-header,
+  .modal-body {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

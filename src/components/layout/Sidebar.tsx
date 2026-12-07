@@ -1,18 +1,14 @@
 import { useState } from 'react'
-import { ClipboardList, Eraser, LayoutDashboard, MoreHorizontal, X } from 'lucide-react'
+import { ClipboardList, Eraser, MoreHorizontal, X } from 'lucide-react'
 import BrandLogo from '../BrandLogo'
 import { getSession, getUserInitials } from '../../lib/session'
 
-export type DashboardView = 'dashboard' | 'entry'
-
 interface SidebarProps {
   open: boolean
-  activeView: DashboardView
-  onNavigate: (view: DashboardView) => void
   onClose: () => void
 }
 
-export default function Sidebar({ open, activeView, onNavigate, onClose }: SidebarProps) {
+export default function Sidebar({ open, onClose }: SidebarProps) {
   const [cacheMessage, setCacheMessage] = useState('')
   const user = getSession()
   const userName = user?.name || user?.empcode || 'User'
@@ -39,16 +35,13 @@ export default function Sidebar({ open, activeView, onNavigate, onClose }: Sideb
 
       <div className="nav-label">WORKSPACE</div>
       <nav className="main-nav">
-        <button className={`nav-item ${activeView === 'dashboard' ? 'active' : ''}`} onClick={() => onNavigate('dashboard')}>
-          <LayoutDashboard size={20} /><span>Dashboard</span>
-        </button>
-        <button className={`nav-item ${activeView === 'entry' ? 'active' : ''}`} onClick={() => onNavigate('entry')}>
-          <ClipboardList size={20} /><span>Cell Entry</span>
+        <button className="nav-item active" aria-current="page" onClick={onClose}>
+          <span className="icon-chip icon-chip--blue"><ClipboardList size={20} /></span><span>Cell Entry</span>
         </button>
       </nav>
 
       <div className="sidebar-bottom">
-        <button className="nav-item clean-cache-button" onClick={cleanCache}><Eraser size={18} /><span>Clean cache</span></button>
+        <button className="nav-item clean-cache-button" onClick={cleanCache}><span className="icon-chip icon-chip--orange"><Eraser size={18} /></span><span>Clean cache</span></button>
         {cacheMessage && <div className="cache-message" role="status">{cacheMessage}</div>}
         <div className="profile">
           <div className="avatar">{getUserInitials(userName)}</div>

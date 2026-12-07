@@ -1,0 +1,298 @@
+@use '../abstracts' as *;
+
+// ---------- Page frame + heading ----------
+.entry-content {
+  flex: 1;
+  min-height: 0;
+  padding: 42px clamp(22px, 5vw, 72px);
+  overflow: auto;
+
+  @include down(sm) {
+    padding: 28px 16px;
+  }
+
+  .page-heading {
+    margin-bottom: 24px;
+
+    h1 {
+      font-size: 30px;
+    }
+  }
+}
+
+.page-heading {
+  margin-bottom: 30px;
+
+  h1 {
+    margin: 0;
+    color: var(--brand-navy);
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+
+    @include down(md) {
+      font-size: 28px;
+    }
+  }
+}
+
+.page-eyebrow {
+  margin: 0 0 9px;
+  color: #7d8ba0;
+  font: 600 11px var(--font-sans);
+  letter-spacing: 0.12em;
+}
+
+.entries-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .page-heading {
+    margin-bottom: 0;
+  }
+
+  @include down(sm) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+// Shares .entry-submit; must come after it (components/buttons).
+.add-entry-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+
+  @include down(sm) {
+    justify-content: center;
+  }
+}
+
+// ---------- Entries card + toolbar ----------
+.entries-card {
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 28px #102c5208;
+  overflow: hidden;
+}
+
+.entries-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid $border-soft;
+
+  @include down(sm) {
+    flex-wrap: wrap;
+  }
+}
+
+.entries-count {
+  color: $text-muted;
+  font-size: var(--fs-sm);
+
+  strong {
+    color: var(--brand-navy);
+    font-size: var(--fs-md);
+  }
+}
+
+.entries-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  @include down(sm) {
+    width: 100%;
+  }
+}
+
+.entries-search {
+  height: 38px;
+  width: 240px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid $border;
+  border-radius: 7px;
+  color: $text-subtle;
+
+  &:focus-within {
+    @include focus-ring;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: $text-body;
+    font-size: var(--fs-base);
+  }
+
+  @include down(sm) {
+    flex: 1;
+    width: auto;
+  }
+}
+
+// Loading / empty / error states. Comes after .entry-error (components/forms),
+// so its colour takes precedence there, as before.
+.entries-state {
+  min-height: 240px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  color: $text-muted;
+  font-size: var(--fs-base);
+
+  strong {
+    color: $text-body;
+    font-size: var(--fs-md);
+  }
+
+  .empty-state-icon {
+    margin-bottom: 6px;
+  }
+
+  .loader {
+    display: inline-block;
+  }
+}
+
+.empty-state-icon {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: #eaf0f8;
+  color: var(--brand-navy);
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// ---------- Table ----------
+.entries-table-wrap {
+  overflow-x: auto;
+}
+
+.entries-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-base);
+  color: #33404f;
+
+  th {
+    position: sticky;
+    top: 0;
+    padding: 11px 16px;
+    background: #f7f9fc;
+    border-bottom: 1px solid #e6eaf0;
+    color: $text-muted;
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #f0f2f5;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: #f8fafd;
+  }
+
+  .cell-num {
+    color: #9aa3b0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+  }
+
+  .cell-strong {
+    color: var(--brand-navy);
+    font-weight: 600;
+  }
+
+  .cell-date {
+    color: $text-muted;
+  }
+
+  .cell-actions {
+    width: 1%;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    text-align: right;
+  }
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand-navy-soft);
+  color: var(--brand-navy);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+// Briefly highlight a newly added row.
+.row-new {
+  animation: row-flash 4s ease;
+}
+
+// Shares .icon-button; must come after it.
+.row-delete {
+  color: #9aa3b0;
+
+  &:hover,
+  &:focus-visible {
+    color: $danger;
+    background: $danger-soft;
+  }
+}
+
+// ---------- Delete confirmation ----------
+.delete-dialog {
+  p {
+    margin: 0 0 18px;
+    color: #4b5868;
+    font-size: var(--fs-md);
+    line-height: 1.6;
+
+    strong {
+      color: $text-strong;
+    }
+  }
+
+  .entry-form-actions {
+    justify-content: flex-end;
+  }
+}

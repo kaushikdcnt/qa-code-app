@@ -1,0 +1,50 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Colourful icon tones.
+//   <Camera className="icon icon--blue" />                 coloured icon
+//   <span className="icon-chip icon-chip--blue"><Camera/></span>   icon on a tinted tile
+$icon-tones: (
+  "blue": (fg: #2563eb, bg: #e8f0fe),
+  "green": (fg: #16a34a, bg: #e7f6ec),
+  "orange": (fg: #ea7a00, bg: #fff1e0),
+  "purple": (fg: #7c3aed, bg: #f1eafe),
+  "teal": (fg: #0d9488, bg: #e1f5f3),
+  "red": (fg: #dc2626, bg: #fdecea),
+  "pink": (fg: #db2777, bg: #fde8f1),
+);
+
+.icon {
+  flex-shrink: 0;
+}
+
+.icon-chip {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9px;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@each $name, $tone in $icon-tones {
+  .icon--#{$name} {
+    color: map.get($tone, fg);
+  }
+
+  // Extra class weight so the tone wins over component rules that colour svgs
+  // (e.g. `.nav-item svg`, `.nav-item.active svg`).
+  .icon-chip.icon-chip--#{$name}.icon-chip--#{$name} {
+    background: map.get($tone, bg);
+    color: map.get($tone, fg);
+
+    svg {
+      color: inherit;
+    }
+  }
+}

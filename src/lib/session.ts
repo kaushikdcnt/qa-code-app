@@ -2,10 +2,14 @@ import type { LocalUser } from '../types'
 
 const SESSION_KEY = 'belding-qa-code-info-user'
 
-export type SessionUser = Pick<LocalUser, 'id' | 'name' | 'empcode'>
+export type SessionUser = Pick<LocalUser, 'id' | 'name' | 'empcode'> & {
+  /** ISO time of login; missing for sessions created before this was added. */
+  loginAt?: string
+}
 
-export function saveSession(user: SessionUser) {
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ id: user.id, name: user.name, empcode: user.empcode }))
+export function saveSession(user: Pick<LocalUser, 'id' | 'name' | 'empcode'>) {
+  const session: SessionUser = { id: user.id, name: user.name, empcode: user.empcode, loginAt: new Date().toISOString() }
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session))
 }
 
 export function getSession(): SessionUser | null {

@@ -27,7 +27,7 @@ export default function Modal({ title, eyebrow, onClose, children }: ModalProps)
       <section className="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <header className="modal-header">
           <div>
-            {eyebrow && <p className="dashboard-eyebrow">{eyebrow}</p>}
+            {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
             <h2 id="modal-title">{title}</h2>
           </div>
           <button type="button" className="icon-button" aria-label="Close" onClick={onClose}><X size={19} /></button>

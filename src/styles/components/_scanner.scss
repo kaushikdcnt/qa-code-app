@@ -1,0 +1,92 @@
+// Camera QR / barcode scanner overlay (sits above the modal).
+.scanner-overlay {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  background: #07162dcc;
+}
+
+.scanner-dialog {
+  width: min(100%, 520px);
+  padding: 22px;
+  border: 1px solid #e5e9ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 70px #06122b55;
+}
+
+.scanner-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+
+  .page-eyebrow {
+    margin-bottom: 5px;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--brand-navy);
+    font-size: 20px;
+  }
+}
+
+.scanner-view {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #101927;
+  color: #fff;
+
+  video {
+    width: 100%;
+    max-height: 55vh;
+    object-fit: cover;
+  }
+
+  > p {
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.scanner-guide {
+  position: absolute;
+  inset: 25% 15%;
+  border: 2px solid #ff9200;
+  border-radius: 12px;
+  box-shadow: 0 0 0 100vh #0002;
+  pointer-events: none;
+}
+
+.scanner-help {
+  margin: 13px 0;
+  color: #737e8d;
+  font-size: 13px;
+}
+
+.scanner-cancel {
+  height: 40px;
+  padding: 0 15px;
+  border: 1px solid #dfe4eb;
+  border-radius: 7px;
+  background: #fff;
+  color: #35445a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #f3f5f8;
+  }
+}

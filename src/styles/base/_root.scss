@@ -1,0 +1,38 @@
+// Runtime design tokens + document defaults.
+// Fonts (Inter, Plus Jakarta Sans, JetBrains Mono) are loaded in index.html.
+:root {
+  // Brand
+  --brand-navy: #092451;
+  --brand-orange: #ff9200;
+  --brand-orange-soft: #fff2df;
+  --brand-navy-soft: #e9eef6;
+
+  // Font families
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  // Type scale
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 28px;
+  --fs-4xl: 32px;
+
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: 400;
+  line-height: 1.5;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  color: #33332f;
+  background: #f7f7f4;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}

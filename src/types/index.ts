@@ -11,7 +11,7 @@ export type LocalUserDraft = Pick<LocalUser, 'name' | 'empcode' | 'passwordHash'
 export interface ProductionEntry {
   id: string
   cell: string
-  chemistry: 'LPD' | 'AMC'
+  chemistry: 'LFP' | 'NMC'
   coilType: '100' | '150' | '230' | '314'
   make: 'EVE' | 'GP'
   testingPersonEmployeeCode: string

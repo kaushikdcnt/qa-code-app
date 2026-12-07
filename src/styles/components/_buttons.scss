@@ -1,0 +1,83 @@
+@use '../abstracts' as *;
+
+// Small square icon-only button (close, refresh, delete, menu…).
+.icon-button {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  color: #98998f;
+  cursor: pointer;
+
+  &:hover {
+    background: #efefe9;
+    color: #656d59;
+  }
+}
+
+// Primary (navy) action button.
+.entry-submit {
+  height: 43px;
+  padding: 0 21px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--brand-navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: $navy-hover;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  @include down(sm) {
+    width: 100%;
+  }
+}
+
+// Secondary (outlined) button.
+.entry-cancel {
+  height: 43px;
+  padding: 0 18px;
+  border: 1px solid $border;
+  border-radius: 7px;
+  background: #fff;
+  color: #35445a;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #f5f7fa;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  @include down(sm) {
+    width: 100%;
+  }
+}
+
+// Modifier for a destructive primary button: `entry-submit danger-button`.
+.danger-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: $danger;
+
+  &:hover {
+    background: $danger-dark;
+  }
+}

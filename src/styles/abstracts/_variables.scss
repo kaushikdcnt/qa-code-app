@@ -1,0 +1,28 @@
+// Build-time design tokens (SCSS). Runtime tokens (colours, fonts, type
+// scale) live as CSS custom properties in base/_root.scss so they can be
+// used and overridden anywhere.
+
+// Breakpoints — used with the `down()` mixin (max-width media queries).
+$breakpoints: (
+  lg: 1000px,
+  md: 760px,
+  sm: 650px,
+  xs: 430px,
+  xxs: 420px,
+);
+
+// Shared colours that are not (yet) runtime tokens.
+$text-strong: #1d2a3d;
+$text-body: #26364e;
+$text-muted: #6b7686;
+$text-subtle: #8a94a3;
+$border: #dfe4eb;
+$border-soft: #edf0f4;
+$danger: #d92d20;
+$danger-dark: #b42318;
+$danger-soft: #fdecea;
+$error-text: #a65f50;
+$success-text: #527344;
+$focus-border: #f0ad50;
+$focus-ring: 0 0 0 3px #ff920014;
+$navy-hover: #12366b;

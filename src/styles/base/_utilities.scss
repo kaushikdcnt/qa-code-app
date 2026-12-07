@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+// Hidden file input that is opened through its <label>.
+.file-input-hidden {
+  @include visually-hidden;
+  clip-path: inset(50%);
+}

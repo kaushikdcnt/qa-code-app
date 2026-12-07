@@ -1,0 +1,237 @@
+@use '../abstracts' as *;
+
+// ---------- Form container ----------
+.entry-form {
+  max-width: 900px;
+  padding: 28px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 28px #102c5208;
+
+  @include down(sm) {
+    padding: 20px;
+  }
+}
+
+// When the form sits inside a modal it drops its own card styling.
+.entry-form-modal {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+// ---------- Grid ----------
+.entry-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 22px;
+
+  @include down(sm) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+// 6-column layout: full / third / half width fields.
+.entry-form-layout {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  .field-full {
+    grid-column: span 6;
+  }
+  .field-third {
+    grid-column: span 2;
+  }
+  .field-half {
+    grid-column: span 3;
+  }
+
+  @include down(sm) {
+    grid-template-columns: 1fr;
+
+    .field-full,
+    .field-third,
+    .field-half {
+      grid-column: auto;
+    }
+  }
+}
+
+// ---------- Field ----------
+.entry-field {
+  min-width: 0;
+  display: grid;
+  // Keep label + input packed at the top so side-by-side fields line up
+  // even when one has an extra hint line.
+  align-content: start;
+  gap: 8px;
+  color: $text-body;
+  font-size: 14px;
+  font-weight: 600;
+
+  input,
+  select {
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid $border;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #343a43;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  input::placeholder {
+    color: #9da4ad;
+  }
+
+  input:focus,
+  select:focus {
+    @include focus-ring;
+  }
+
+  // Read-only value filled by the app (e.g. testing person).
+  input.input-locked {
+    background: #f3f5f8;
+    color: #4b5868;
+    cursor: not-allowed;
+
+    &:focus {
+      border-color: $border;
+      box-shadow: none;
+    }
+  }
+
+  input:user-invalid,
+  select:user-invalid {
+    border-color: $danger;
+    box-shadow: 0 0 0 3px #d92d2014;
+  }
+}
+
+.required-mark {
+  color: $danger;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.optional-tag {
+  margin-left: 4px;
+  color: $text-subtle;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+
+// ---------- Footer / actions / status ----------
+.entry-form-footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid $border-soft;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  @include down(sm) {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+.entry-form-actions {
+  display: flex;
+  gap: 10px;
+
+  @include down(sm) {
+    flex-direction: column-reverse;
+  }
+}
+
+.entry-status {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: $success-text;
+  font-size: 13px;
+}
+
+.entry-error {
+  color: $error-text;
+}
+
+// ---------- Cell input + Scan / Attach ----------
+.cell-scan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.scan-button {
+  min-height: 40px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #d8e0eb;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--brand-navy);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #f0f4fa;
+    border-color: #bac9dd;
+  }
+}
+
+.scan-message {
+  color: $success-text;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.scan-error {
+  color: $error-text;
+}
+
+// Input and both buttons on a single line.
+.cell-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+
+  > input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cell-scan-actions {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .scan-button {
+    height: 46px;
+    white-space: nowrap;
+  }
+
+  // Very narrow screens: icon-only buttons.
+  @include down(xxs) {
+    .scan-button {
+      width: 46px;
+      padding: 0;
+    }
+    .scan-button span {
+      display: none;
+    }
+  }
+}

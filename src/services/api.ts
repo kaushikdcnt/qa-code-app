@@ -30,6 +30,7 @@ export const usersApi = {
 
 export const entriesApi = {
   list: () => request<ProductionEntry[]>('/formEntries?_sort=createdAt&_order=desc'),
+  remove: (id: string) => request<void>(`/formEntries/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   create: (draft: ProductionEntryDraft) => {
     const now = new Date().toISOString()
     return request<ProductionEntry>('/formEntries', {

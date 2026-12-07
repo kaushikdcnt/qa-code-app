@@ -1,0 +1,32 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+/// Max-width media query for a named breakpoint from $breakpoints.
+/// @example scss - @include down(md) { ... }
+@mixin down($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint `#{$name}`. Use one of: #{map.keys($breakpoints)}';
+  }
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Visually hide an element but keep it available to screen readers.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Standard focus look for text inputs and input wrappers.
+@mixin focus-ring {
+  border-color: $focus-border;
+  box-shadow: $focus-ring;
+}
