@@ -2,7 +2,7 @@
 
 A React + TypeScript dashboard backed by a local JSON file through `json-server`. User registrations and production form submissions are stored in `db.json` on this computer.
 
-The sidebar includes an empty dashboard and a Cell Entry page for chemistry, coil type, make, testing person or employee code, helper, and date and time.
+The sidebar includes an empty dashboard and a Cell Entry page that lists every saved cell. New entries are added through a modal form (cell — typed or scanned from a QR code / barcode — chemistry, coil type, make and an optional helper). The testing person is taken from the logged-in user and the date and time are recorded automatically.
 
 The `/registration` route provides a local registration form for name, employee code, and password. Sign in at `/login`; the dashboard redirects to login until a session is established. Passwords are stored as SHA-256 digests in the JSON database, and the browser session uses local storage. This demo does not provide production authentication.
 

@@ -20,4 +20,5 @@ export interface ProductionEntry {
   createdAt: string
 }
 
-export type ProductionEntryDraft = Omit<ProductionEntry, 'id' | 'createdAt'>
+// dateTime is stamped automatically when the entry is saved.
+export type ProductionEntryDraft = Omit<ProductionEntry, 'id' | 'createdAt' | 'dateTime'>

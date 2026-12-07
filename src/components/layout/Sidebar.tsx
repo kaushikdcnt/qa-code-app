@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ClipboardList, Eraser, LayoutDashboard, MoreHorizontal, X } from 'lucide-react'
 import BrandLogo from '../BrandLogo'
+import { getSession, getUserInitials } from '../../lib/session'
 
 export type DashboardView = 'dashboard' | 'entry'
 
@@ -13,6 +14,8 @@ interface SidebarProps {
 
 export default function Sidebar({ open, activeView, onNavigate, onClose }: SidebarProps) {
   const [cacheMessage, setCacheMessage] = useState('')
+  const user = getSession()
+  const userName = user?.name || user?.empcode || 'User'
 
   async function cleanCache() {
     try {
@@ -48,8 +51,8 @@ export default function Sidebar({ open, activeView, onNavigate, onClose }: Sideb
         <button className="nav-item clean-cache-button" onClick={cleanCache}><Eraser size={18} /><span>Clean cache</span></button>
         {cacheMessage && <div className="cache-message" role="status">{cacheMessage}</div>}
         <div className="profile">
-          <div className="avatar">B</div>
-          <div className="profile-copy"><strong>Belding workspace</strong><small>Personal space</small></div>
+          <div className="avatar">{getUserInitials(userName)}</div>
+          <div className="profile-copy"><strong>{userName}</strong><small>Personal space</small></div>
           <MoreHorizontal size={19} />
         </div>
       </div>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Sidebar, { type DashboardView } from '../components/layout/Sidebar'
 import Topbar from '../components/layout/Topbar'
 import DashboardHome from '../components/dashboard/DashboardHome'
-import CellEntryForm from '../components/dashboard/CellEntryForm'
+import CellEntries from '../components/dashboard/CellEntries'
 
 const viewTitles: Record<DashboardView, string> = {
   dashboard: 'Dashboard',
@@ -24,7 +24,7 @@ export default function DashboardPage() {
 
       <main className="main-area">
         <Topbar title={viewTitles[activeView]} onOpenMenu={() => setMobileMenu(true)} />
-        {activeView === 'dashboard' ? <DashboardHome /> : <CellEntryForm />}
+        {activeView === 'dashboard' ? <DashboardHome /> : <CellEntries />}
         <footer className="footer"><span>Made for a little more clarity <span className="footer-heart">♥</span></span></footer>
       </main>
 

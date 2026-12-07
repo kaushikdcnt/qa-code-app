@@ -29,9 +29,12 @@ export const usersApi = {
 }
 
 export const entriesApi = {
-  create: (draft: ProductionEntryDraft) =>
-    request<ProductionEntry>('/formEntries', {
+  list: () => request<ProductionEntry[]>('/formEntries?_sort=createdAt&_order=desc'),
+  create: (draft: ProductionEntryDraft) => {
+    const now = new Date().toISOString()
+    return request<ProductionEntry>('/formEntries', {
       method: 'POST',
-      body: JSON.stringify({ ...draft, id: crypto.randomUUID(), createdAt: new Date().toISOString() }),
-    }),
+      body: JSON.stringify({ ...draft, id: crypto.randomUUID(), dateTime: now, createdAt: now }),
+    })
+  },
 }
