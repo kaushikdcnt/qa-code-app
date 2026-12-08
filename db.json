@@ -12,24 +12,52 @@
     {
       "cell": "02KCBE516314AHF5D6206329",
       "chemistry": "LFP",
-      "coilType": "100",
+      "cellType": "100",
       "make": "EVE",
       "testingPersonEmployeeCode": "dcnt041",
       "helper": "",
       "id": "e7faba72-ad19-4f8c-a6d6-21e16e0cff6c",
       "dateTime": "2026-12-07T10:28:07.781Z",
-      "createdAt": "2026-12-07T10:28:07.781Z"
+      "createdAt": "2026-12-07T10:28:07.781Z",
+      "voltage": 3.2,
+      "ir": 0.18,
+      "gradedAt": "2026-12-08T06:33:06.156Z"
     },
     {
       "cell": "02KCBE516314AHF5D6206325",
       "chemistry": "LFP",
-      "coilType": "100",
+      "cellType": "100",
       "make": "EVE",
       "testingPersonEmployeeCode": "dcnt041",
       "helper": "",
       "id": "aa9a4206-253c-46ff-b4e4-d17e88e0f3fc",
       "dateTime": "2026-12-07T10:29:29.648Z",
       "createdAt": "2026-12-07T10:29:29.648Z"
+    },
+    {
+      "cell": "02KCBE516314AHF5D6206324",
+      "chemistry": "LFP",
+      "cellType": "100",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "7c96a0d6-8cdf-4196-9aad-3451e248e6d4",
+      "dateTime": "2026-12-08T04:29:08.610Z",
+      "createdAt": "2026-12-08T04:29:08.610Z"
+    },
+    {
+      "cell": "02KCBE516314AHF5D6206328",
+      "chemistry": "LFP",
+      "cellType": "100",
+      "make": "EVE",
+      "testingPersonEmployeeCode": "dcnt041",
+      "helper": "",
+      "id": "3c218627-95a0-4bca-9914-f8dd96deebe5",
+      "dateTime": "2026-12-08T06:33:48.002Z",
+      "createdAt": "2026-12-08T06:33:48.002Z",
+      "voltage": 3.2,
+      "ir": 0.18,
+      "gradedAt": "2026-12-08T06:40:04.630Z"
     }
   ]
 }

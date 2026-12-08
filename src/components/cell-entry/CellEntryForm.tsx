@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Camera, ImagePlus, X } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import { Camera, ImagePlus } from 'lucide-react'
 import { entriesApi } from '../../services/api'
 import { getSession } from '../../lib/session'
-import { createBarcodeDetector } from '../../lib/barcode'
+import CameraScanner, { readCodeFromImage } from './CameraScanner'
 import type { ProductionEntry, ProductionEntryDraft } from '../../types'
 
 const emptyEntry: ProductionEntryDraft = {
   cell: '',
   chemistry: 'LFP',
-  coilType: '100',
+  cellType: '100',
   make: 'EVE',
   testingPersonEmployeeCode: '',
   helper: '',
@@ -17,11 +17,13 @@ const emptyEntry: ProductionEntryDraft = {
 interface CellEntryFormProps {
   onSaved: (entry: ProductionEntry) => void
   onCancel: () => void
+  /** Pre-fills the Cell field, e.g. with a code scanned on the grading screen. */
+  initialCell?: string
 }
 
-export default function CellEntryForm({ onSaved, onCancel }: CellEntryFormProps) {
+export default function CellEntryForm({ onSaved, onCancel, initialCell = '' }: CellEntryFormProps) {
   // Testing person is always the logged-in user's employee code.
-  const [form, setForm] = useState<ProductionEntryDraft>(() => ({ ...emptyEntry, testingPersonEmployeeCode: getSession()?.empcode ?? '' }))
+  const [form, setForm] = useState<ProductionEntryDraft>(() => ({ ...emptyEntry, cell: initialCell, testingPersonEmployeeCode: getSession()?.empcode ?? '' }))
   const [error, setError] = useState('')
   const [scanStatus, setScanStatus] = useState('')
   const [saving, setSaving] = useState(false)
@@ -59,17 +61,12 @@ export default function CellEntryForm({ onSaved, onCancel }: CellEntryFormProps)
   async function scanImage(file: File | undefined) {
     if (!file) return
     setScanStatus('Reading code…')
-    let bitmap: ImageBitmap | undefined
     try {
-      const detector = createBarcodeDetector()
-      bitmap = await createImageBitmap(file)
-      const results = await detector.detect(bitmap)
-      if (results[0]?.rawValue) acceptScannedValue(results[0].rawValue)
+      const value = await readCodeFromImage(file)
+      if (value) acceptScannedValue(value)
       else setScanStatus('No QR code or barcode found in that image.')
     } catch {
       setScanStatus('Could not read that image. Try a clearer QR code or barcode image.')
-    } finally {
-      bitmap?.close()
     }
   }
 
@@ -89,7 +86,7 @@ export default function CellEntryForm({ onSaved, onCancel }: CellEntryFormProps)
             </select>
           </label>
           <label className="entry-field field-third"><span>Cell Type <RequiredMark /></span>
-            <select required value={form.coilType} onChange={(event) => setField('coilType', event.target.value as ProductionEntryDraft['coilType'])}>
+            <select required value={form.cellType} onChange={(event) => setField('cellType', event.target.value as ProductionEntryDraft['cellType'])}>
               <option value="100">100</option>
               <option value="150">150</option>
               <option value="230">230</option>
@@ -126,59 +123,3 @@ function RequiredMark() {
   return <span className="required-mark" aria-hidden="true">*</span>
 }
 
-function CameraScanner({ onDetected, onClose }: { onDetected: (value: string) => void; onClose: () => void }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [error, setError] = useState('')
-  // Keep the latest callback in a ref so parent re-renders don't restart the camera.
-  const onDetectedRef = useRef(onDetected)
-  onDetectedRef.current = onDetected
-
-  useEffect(() => {
-    let active = true
-    let stream: MediaStream | undefined
-    let timer: number | undefined
-    let scanning = false
-
-    async function start() {
-      if (!navigator.mediaDevices?.getUserMedia) {
-        setError('Camera access is unavailable. Attach a barcode image instead.')
-        return
-      }
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
-        if (!active) {
-          stream.getTracks().forEach((track) => track.stop())
-          return
-        }
-        const video = videoRef.current
-        if (!video) return
-        video.srcObject = stream
-        await video.play()
-        const detector = createBarcodeDetector()
-        timer = window.setInterval(async () => {
-          if (!active || scanning || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return
-          scanning = true
-          try {
-            const results = await detector.detect(video)
-            if (active && results[0]?.rawValue) onDetectedRef.current(results[0].rawValue)
-          } catch {
-            // A single unreadable frame is normal; keep scanning.
-          } finally {
-            scanning = false
-          }
-        }, 250)
-      } catch {
-        setError('Camera access was denied or unavailable. Attach a barcode image instead.')
-      }
-    }
-
-    void start()
-    return () => {
-      active = false
-      if (timer !== undefined) window.clearInterval(timer)
-      stream?.getTracks().forEach((track) => track.stop())
-    }
-  }, [])
-
-  return <div className="scanner-overlay"><section className="scanner-dialog" role="dialog" aria-modal="true" aria-labelledby="scanner-title"><div className="scanner-header"><div><p className="page-eyebrow">CELL ENTRY</p><h2 id="scanner-title">Scan QR Code or Barcode</h2></div><button type="button" className="icon-button" aria-label="Close scanner" onClick={onClose}><X size={19} /></button></div><div className="scanner-view">{!error && <video ref={videoRef} muted playsInline />}{error && <p>{error}</p>}<span className="scanner-guide" /></div><p className="scanner-help">Point the camera at a code. Cell will fill automatically.</p><button type="button" className="scanner-cancel" onClick={onClose}>Cancel</button></section></div>
-}

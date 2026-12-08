@@ -4,11 +4,14 @@ import { X } from 'lucide-react'
 interface ModalProps {
   title: string
   eyebrow?: string
+  /** Extra controls shown in the header, before the close button. */
+  headerActions?: ReactNode
+  className?: string
   onClose: () => void
   children: ReactNode
 }
 
-export default function Modal({ title, eyebrow, onClose, children }: ModalProps) {
+export default function Modal({ title, eyebrow, headerActions, className, onClose, children }: ModalProps) {
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
       if (event.key === 'Escape') onClose()
@@ -24,13 +27,16 @@ export default function Modal({ title, eyebrow, onClose, children }: ModalProps)
 
   return (
     <div className="modal-overlay">
-      <section className="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <section className={`modal-dialog ${className ?? ''}`} role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <header className="modal-header">
           <div>
             {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
             <h2 id="modal-title">{title}</h2>
           </div>
-          <button type="button" className="icon-button" aria-label="Close" onClick={onClose}><X size={19} /></button>
+          <div className="modal-header-actions">
+            {headerActions}
+            <button type="button" className="icon-button" aria-label="Close" onClick={onClose}><X size={19} /></button>
+          </div>
         </header>
         <div className="modal-body">{children}</div>
       </section>

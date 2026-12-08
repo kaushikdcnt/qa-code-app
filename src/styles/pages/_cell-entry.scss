@@ -236,9 +236,22 @@
     font-size: var(--fs-xs);
   }
 
-  .cell-strong {
-    color: var(--brand-navy);
-    font-weight: 600;
+  .entry-row {
+    cursor: pointer;
+
+    &:hover {
+      cursor: pointer;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--brand-blue);
+      outline-offset: -2px;
+    }
+
+    .cell-strong {
+      color: var(--brand-navy);
+      font-weight: 600;
+    }
   }
 
   .cell-date {
@@ -294,5 +307,339 @@
 
   .entry-form-actions {
     justify-content: flex-end;
+  }
+}
+
+.entry-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0;
+
+  > div {
+    min-width: 0;
+  }
+
+  dt {
+    margin-bottom: 5px;
+    color: $text-muted;
+    font-size: var(--fs-xs);
+  }
+
+  dd {
+    margin: 0;
+    color: $text-strong;
+    font-size: var(--fs-md);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+.entry-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+
+  .entry-status,
+  .entry-form-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+.entry-detail-actions {
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 520px) {
+  .entry-details,
+  .entry-edit-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---------- Heading actions (Start grading + Add cell entry) ----------
+.entries-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  @include down(sm) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+// Shares .entry-cancel; must come after it (components/buttons).
+.start-grading-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-color: #ffd29a;
+  background: var(--brand-orange-soft);
+  color: #b35f00;
+
+  &:hover {
+    background: #ffe7c4;
+    border-color: #ffbe6b;
+  }
+}
+
+// ---------- Grading modal ----------
+.grading-header-actions {
+  display: flex;
+  gap: 8px;
+
+  .scan-button {
+    min-height: 38px;
+    white-space: nowrap;
+  }
+
+  // Very narrow screens: icon-only buttons.
+  @include down(xs) {
+    .scan-button {
+      width: 38px;
+      padding: 0;
+    }
+    .scan-button span {
+      display: none;
+    }
+  }
+}
+
+.grading-body {
+  min-height: 220px;
+  display: grid;
+}
+
+.grading-empty {
+  place-self: center;
+  max-width: 340px;
+  padding: 24px 12px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  color: $text-muted;
+  font-size: var(--fs-sm);
+
+  strong {
+    color: $text-strong;
+    font-size: var(--fs-md);
+  }
+
+  b {
+    color: $text-body;
+  }
+}
+
+.grading-empty-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--brand-orange-soft);
+  color: #b35f00;
+}
+
+.grading-empty--warn .grading-empty-icon {
+  background: $danger-soft;
+  color: $danger-dark;
+}
+
+.grading-spinner {
+  color: var(--brand-navy);
+  animation: spin 0.8s linear infinite;
+}
+
+.grading-code {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.grading-entry {
+  align-self: start;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  animation: pop-in 0.18s ease-out;
+
+  @include down(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grading-cell {
+  min-width: 0;
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+  border: 1px solid $border-soft;
+  border-radius: 10px;
+  background: #f8fafc;
+
+  &--hero {
+    grid-column: 1 / -1;
+    border-color: #ffd29a;
+    background: var(--brand-orange-soft);
+
+    .grading-cell-value {
+      font-size: var(--fs-xl);
+    }
+  }
+}
+
+.grading-cell-label {
+  color: $text-muted;
+  font-size: var(--fs-xs);
+}
+
+.grading-cell-value {
+  color: $text-strong;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+// ---------- Blank page (Cell Groups) ----------
+.blank-page {
+  flex: 1;
+  min-height: calc(100vh - 140px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+// Shares .entry-submit; must come after it (components/buttons).
+.back-home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+
+  @include down(sm) {
+    width: auto;
+  }
+}
+
+.coming-soon {
+  max-width: 380px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  animation: pop-in 0.2s ease-out;
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-3xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $text-strong;
+  }
+
+  p {
+    margin: 0 0 12px;
+    color: $text-muted;
+    font-size: var(--fs-base);
+  }
+}
+
+.coming-soon-icon.icon-chip {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 6px;
+  border-radius: 20px;
+
+  svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.coming-soon-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--brand-orange-soft);
+  color: #b35f00;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.grading-info {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: $text-muted;
+  font-size: var(--fs-xs);
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  b {
+    color: $text-body;
+    font-weight: 600;
+  }
+
+  &--present svg {
+    color: #16a34a;
+  }
+
+  &--new svg {
+    color: #2563eb;
+  }
+}
+
+.grading-empty-icon--new {
+  background: #e8f0fe;
+  color: #2563eb;
+}
+
+// Shares .entry-submit; must come after it (components/buttons).
+.grading-add-button {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  @include down(sm) {
+    width: auto;
+  }
+}
+
+.grading-result {
+  align-self: start;
+  display: grid;
+  gap: 18px;
+}
+
+.grading-form {
+  padding-top: 18px;
+  border-top: 1px dashed $border;
+
+  .entry-form-footer {
+    margin-top: 18px;
+  }
+}
+
+.grading-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+
+  @include down(xs) {
+    grid-template-columns: 1fr;
   }
 }

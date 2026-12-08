@@ -1,5 +1,10 @@
 @use '../abstracts' as *;
 
+// Collapse animation: width slides the rail in/out, labels fade + drift.
+$sidebar-ease: cubic-bezier(0.4, 0, 0.2, 1);
+$sidebar-speed: 0.32s;
+$sidebar-rail: 84px; // 15 + 12 + 30px chip + 12 + 15 → chip centred
+
 .sidebar {
   width: 248px;
   background: #f0f0eb;
@@ -8,6 +13,9 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  position: relative;
+  z-index: 5;
+  transition: width $sidebar-speed $sidebar-ease;
 
   @include down(lg) {
     width: 220px;
@@ -31,6 +39,7 @@
 
 .brand {
   display: flex;
+  overflow: hidden;
   align-items: center;
   gap: 10px;
   padding: 0 12px;
@@ -42,10 +51,29 @@
   letter-spacing: -0.02em;
 }
 
+// Full logo and square icon stacked; they cross-fade on collapse.
+.brand-mark {
+  display: grid;
+  align-items: center;
+  flex-shrink: 0;
+
+  > * {
+    grid-area: 1 / 1;
+    transition: opacity $sidebar-speed $sidebar-ease, transform $sidebar-speed $sidebar-ease;
+  }
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.6);
+}
+
 .brand-logo {
   display: block;
   width: 174px;
-  max-width: 100%;
   height: auto;
   object-fit: contain;
 }
@@ -58,6 +86,9 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity $sidebar-speed $sidebar-ease;
 }
 
 .main-nav {
@@ -80,6 +111,9 @@
   font-size: var(--fs-md);
   font-weight: 400;
   cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
 
   svg {
     width: 20px;
@@ -103,21 +137,14 @@
   }
 }
 
+.nav-text,
+.profile-copy,
+.profile-more {
+  transition: opacity 0.2s $sidebar-ease, transform $sidebar-speed $sidebar-ease;
+}
+
 .sidebar-bottom {
   margin-top: auto;
-}
-
-// Shares .nav-item; must come after it.
-.clean-cache-button {
-  margin: 0 0 12px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.cache-message {
-  padding: 0 12px 12px;
-  color: #7c8389;
-  font-size: var(--fs-xs);
 }
 
 .profile {
@@ -127,6 +154,13 @@
   align-items: center;
   gap: 10px;
   color: #85867d;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: padding $sidebar-speed $sidebar-ease;
+
+  .profile-more {
+    flex-shrink: 0;
+  }
 
   .avatar {
     background: #e8edf5;
@@ -145,6 +179,7 @@
   font-family: var(--font-display);
   font-size: 15px;
   letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
 
 .profile-copy {
@@ -161,5 +196,89 @@
   small {
     font-size: var(--fs-xs);
     color: #999a90;
+  }
+}
+
+// Round toggle that sits on the sidebar edge; the chevron flips on collapse.
+.sidebar-toggle {
+  position: absolute;
+  top: 34px;
+  right: -13px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e2e2da;
+  border-radius: 50%;
+  background: #fff;
+  color: #62676c;
+  box-shadow: 0 2px 8px #2222221a;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+  svg {
+    transition: transform $sidebar-speed $sidebar-ease;
+  }
+
+  &:hover {
+    background: var(--brand-navy);
+    border-color: var(--brand-navy);
+    color: #fff;
+    box-shadow: 0 4px 12px #102c5233;
+    transform: scale(1.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #f0ad50;
+    outline-offset: 2px;
+  }
+
+  @include down(md) {
+    display: none;
+  }
+}
+
+// Collapsed icon rail — desktop/tablet only (phones use the drawer).
+@media (min-width: 761px) {
+  .sidebar.sidebar-collapsed {
+    width: $sidebar-rail;
+
+    .sidebar-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    .brand-logo {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+
+    .brand-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-label {
+      opacity: 0;
+    }
+
+    .nav-text,
+    .profile-copy,
+    .profile-more {
+      opacity: 0;
+      transform: translateX(-8px);
+      pointer-events: none;
+    }
+
+    .profile {
+      padding-left: 12px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar *,
+  .sidebar-toggle svg {
+    transition: none !important;
   }
 }

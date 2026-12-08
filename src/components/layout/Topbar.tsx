@@ -1,19 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { BadgeCheck, ChevronDown, ClipboardList, Clock, IdCard, LogOut, Menu } from 'lucide-react'
+import { ChevronDown, ChevronRight, Clock, Eraser, IdCard, LogOut, Menu } from 'lucide-react'
 import { clearSession, getSession, getUserInitials } from '../../lib/session'
-import { entriesApi } from '../../services/api'
 
 function formatLoginTime(value?: string) {
   if (!value) return 'This session'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return 'This session'
   return date.toLocaleString(undefined, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
-}
-
-function isToday(value: string) {
-  const date = new Date(value)
-  return date.toDateString() === new Date().toDateString()
 }
 
 interface TopbarProps {
@@ -24,24 +18,9 @@ interface TopbarProps {
 export default function Topbar({ title, onOpenMenu }: TopbarProps) {
   const navigate = useNavigate()
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
+  const [cacheMessage, setCacheMessage] = useState('')
   const menuRef = useRef<HTMLDivElement>(null)
   const user = getSession()
-  const [entryStats, setEntryStats] = useState<{ today: number; total: number } | null>(null)
-
-  // Refresh "your entries" counts each time the menu opens.
-  useEffect(() => {
-    if (!profileMenuOpen || !user?.empcode) return
-    let cancelled = false
-    entriesApi.list()
-      .then((entries) => {
-        if (cancelled) return
-        const mine = entries.filter((entry) => entry.testingPersonEmployeeCode === user.empcode)
-        setEntryStats({ total: mine.length, today: mine.filter((entry) => isToday(entry.dateTime)).length })
-      })
-      .catch(() => { if (!cancelled) setEntryStats(null) })
-    return () => { cancelled = true }
-  }, [profileMenuOpen, user?.empcode])
-
   // Close the profile menu on outside click/tap, Escape, or when focus leaves it.
   useEffect(() => {
     if (!profileMenuOpen) return
@@ -70,6 +49,19 @@ export default function Topbar({ title, onOpenMenu }: TopbarProps) {
     navigate('/login', { replace: true })
   }
 
+  async function cleanCache() {
+    try {
+      if ('caches' in window) {
+        const cacheNames = await window.caches.keys()
+        await Promise.all(cacheNames.map((cacheName) => window.caches.delete(cacheName)))
+      }
+      setCacheMessage('Cache cleared')
+    } catch {
+      setCacheMessage('Could not clear cache')
+    }
+    window.setTimeout(() => setCacheMessage(''), 3000)
+  }
+
   return (
     <header className="topbar">
       <button className="icon-button menu-button" aria-label="Open menu" onClick={onOpenMenu}><Menu size={19} /></button>
@@ -82,18 +74,40 @@ export default function Topbar({ title, onOpenMenu }: TopbarProps) {
           {profileMenuOpen && (
             <div className="profile-dropdown profile-dropdown-rich">
               <div className="profile-card">
-                <span className="profile-card-avatar" aria-hidden="true">{getUserInitials(userName)}</span>
+                <span className="profile-card-avatar" aria-hidden="true">
+                  {getUserInitials(userName)}
+                  <span className="profile-status-dot" />
+                </span>
                 <div className="profile-card-text">
                   <strong>{userName}</strong>
-                  <span><BadgeCheck size={13} /> Testing person</span>
+                  <span className="profile-status-label">Active now</span>
                 </div>
               </div>
               <dl className="profile-details">
-                <div><dt><IdCard size={15} className="icon icon--blue" /> Employee code</dt><dd>{user?.empcode ?? '—'}</dd></div>
-                <div><dt><Clock size={15} className="icon icon--purple" /> Logged in</dt><dd>{formatLoginTime(user?.loginAt)}</dd></div>
-                <div><dt><ClipboardList size={15} className="icon icon--green" /> Your entries</dt><dd>{entryStats ? `${entryStats.today} today · ${entryStats.total} total` : '—'}</dd></div>
+                <div className="profile-detail">
+                  <span className="profile-detail-icon profile-detail-icon--blue" aria-hidden="true"><IdCard size={16} /></span>
+                  <dt>Employee code</dt>
+                  <dd className="profile-detail-code">{user?.empcode ?? '—'}</dd>
+                </div>
+                <div className="profile-detail">
+                  <span className="profile-detail-icon profile-detail-icon--purple" aria-hidden="true"><Clock size={16} /></span>
+                  <dt>Logged in</dt>
+                  <dd>{formatLoginTime(user?.loginAt)}</dd>
+                </div>
               </dl>
-              <button className="profile-dropdown-item profile-logout" onClick={logout}><LogOut size={16} /> Log out</button>
+              <div className="profile-menu-actions">
+                <button className="profile-dropdown-item" onClick={() => void cleanCache()}>
+                  <span className="profile-action-icon" aria-hidden="true"><Eraser size={15} /></span>
+                  <span className="profile-action-label">Clean cache</span>
+                  <ChevronRight size={15} className="profile-action-arrow" aria-hidden="true" />
+                </button>
+                {cacheMessage && <div className="profile-cache-message" role="status">{cacheMessage}</div>}
+                <button className="profile-dropdown-item profile-logout" onClick={logout}>
+                  <span className="profile-action-icon" aria-hidden="true"><LogOut size={15} /></span>
+                  <span className="profile-action-label">Log out</span>
+                  <ChevronRight size={15} className="profile-action-arrow" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           )}
         </div>

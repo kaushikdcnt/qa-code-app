@@ -12,10 +12,14 @@ export interface ProductionEntry {
   id: string
   cell: string
   chemistry: 'LFP' | 'NMC'
-  coilType: '100' | '150' | '230' | '314'
+  cellType: '100' | '150' | '230' | '314'
   make: 'EVE' | 'GP'
   testingPersonEmployeeCode: string
   helper: string
+  // Grading readings, recorded from the Start grading screen.
+  voltage?: number
+  ir?: number
+  gradedAt?: string
   dateTime: string
   createdAt: string
 }

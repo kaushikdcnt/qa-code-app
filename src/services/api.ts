@@ -30,7 +30,19 @@ export const usersApi = {
 
 export const entriesApi = {
   list: () => request<ProductionEntry[]>('/formEntries?_sort=createdAt&_order=desc'),
+  findByCell: (cell: string) =>
+    request<ProductionEntry[]>(`/formEntries?cell=${encodeURIComponent(cell)}&_sort=createdAt&_order=desc`),
   remove: (id: string) => request<void>(`/formEntries/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  update: (id: string, draft: ProductionEntryDraft) =>
+    request<ProductionEntry>(`/formEntries/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(draft),
+    }),
+  saveGrading: (id: string, grading: { voltage: number; ir: number }) =>
+    request<ProductionEntry>(`/formEntries/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ ...grading, gradedAt: new Date().toISOString() }),
+    }),
   create: (draft: ProductionEntryDraft) => {
     const now = new Date().toISOString()
     return request<ProductionEntry>('/formEntries', {
